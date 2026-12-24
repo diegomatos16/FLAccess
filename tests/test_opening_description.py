@@ -16,7 +16,7 @@ except ImportError:
 
 
 def run_scenario():
-    src=(Path(__file__).resolve().parents[1] / 'modules/FlAccessOpeningTrace.lua').read_bytes()
+    src=(Path(__file__).resolve().parents[1] / 'modules/FlAccess/FlAccessOpeningTrace.lua').read_bytes()
     base,world,rep,roster,window,impl=0x140000000,0x100000,0x110000,0x200000,0x300000,0x310000
     mem={}
     def p(fmt,*v): return struct.pack('<'+fmt,*v)

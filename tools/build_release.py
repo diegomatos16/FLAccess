@@ -126,6 +126,9 @@ def build_modular(root, output=None):
         if not data: raise ValueError('Empty payload: ' + name)
         if name.endswith('.dll') and data[:2] != b'MZ': raise ValueError('Invalid DLL: ' + name)
         payload[name] = data
+    payload['sider.ini'] = ''.join(
+        'lua.module = "' + entry.replace('/', '\\') + '"\n' for entry in entries
+    ).encode('utf-8')
     try:
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root,
                                         stderr=subprocess.DEVNULL, text=True).strip()

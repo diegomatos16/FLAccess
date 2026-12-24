@@ -7,7 +7,7 @@ function component.install(ctx)
 shared.core_context=ctx.flaccess
 shared.m = {name = "FLAccess"}
 
-shared.VERSION = "0.2.3"
+shared.VERSION = "0.2.3.1"
 shared.DEBUG_TRACE = false
 shared.RESOLVED_TEXT_RVA = 0x1496a3c
 shared.SLIDER_INIT_RVA = 0xe59f80

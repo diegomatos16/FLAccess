@@ -2570,7 +2570,7 @@ check("production localization callback cannot announce an unbound future paragr
 end)
 
 check("base release version and local development build remain separate",function()
-    local version, build = modular_state and "0.2.3" or "0.1.9", modular_state and 99 or 42
+    local version, build = modular_state and "0.2.3.1" or "0.1.9", modular_state and 99 or 42
     assert(upvalue(a11y.start_diagnostic,"VERSION")==version)
     assert(a11y.build==build and a11y.runtime_version==version)
     assert(a11y.overlay_text():find(version,1,true))

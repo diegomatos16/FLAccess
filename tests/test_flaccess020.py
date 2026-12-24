@@ -44,13 +44,12 @@ class MigrationTests(unittest.TestCase):
                 p=sider/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
             # Backups are inside fixture, never a user directory.
             fixture=Path(directory)/'source';shutil.copytree(ROOT/'modules/FlAccess',fixture/'modules/FlAccess')
-            shutil.copy2(ROOT/'modules/FlAccessOpeningTrace.lua',fixture/'modules/FlAccessOpeningTrace.lua')
             shutil.copytree(ROOT/'content/FlAccess',fixture/'content/FlAccess')
             report=installer.install(fixture,sider)
             self.assertEqual(len(report['modules']),32)
-            self.assertEqual((sider/'modules/FlAccessOpeningTrace.lua').read_bytes(),
-                             (ROOT/'modules/FlAccessOpeningTrace.lua').read_bytes())
-            self.assertEqual((sider/'sider.ini').read_text().count('FlAccessOpeningTrace.lua'),1)
+            self.assertEqual((sider/'modules/FlAccess/FlAccessOpeningTrace.lua').read_bytes(),
+                             (ROOT/'modules/FlAccess/FlAccessOpeningTrace.lua').read_bytes())
+            self.assertEqual((sider/'sider.ini').read_text().count('FlAccess\\FlAccessOpeningTrace.lua'),1)
             self.assertEqual((sider/'sider.dll').read_bytes(),b'MZ-original-core')
             self.assertEqual((sider/'content/FlAccess/sounds/ball.wav').read_bytes(),b'custom-WAV')
             self.assertIn('pan_sign=-1',(sider/'content/FlAccess/cameras/camera_02.ini').read_text())

@@ -4,7 +4,7 @@ function m.init(ctx)
     assert(not ctx.flaccess, "FLAccess is already initialized; remove duplicate/legacy module entries")
     local root = ctx.sider_dir .. "modules\\FlAccess\\"
     ctx.flaccess = {
-        version = "0.2.3", root = root,
+        version = "0.2.3.1", root = root,
         content = ctx.sider_dir .. "content\\FlAccess\\",
         reader = {stage = 0}, gameplay = {stage = 0},
     }

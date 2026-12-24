@@ -1,8 +1,8 @@
-# FLAccess 0.2.3
+# FLAccess 0.2.3.1
 
 FLAccess adds screen reader support and accessibility sounds to Football Life on Windows. Football Life 27 support is experimental.
 
-- [Download FLAccess 0.2.3](https://github.com/diegomatos16/FLAccess/releases/tag/v0.2.3)
+- [Download FLAccess 0.2.3.1](https://github.com/diegomatos16/FLAccess/releases/tag/v0.2.3.1)
 - [Instalação em português](packaging/INSTALL.pt-BR.md)
 - [English installation guide](packaging/INSTALL.en.md)
 - [Notas da versão](docs/RELEASE-0.2.3.pt-BR.md)

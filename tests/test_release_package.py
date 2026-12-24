@@ -19,11 +19,12 @@ class ReleasePackageTests(unittest.TestCase):
             archive, manifest = release.build(ROOT, directory)
             with zipfile.ZipFile(archive) as z:
                 self.assertEqual(set(z.namelist()), set(manifest['sha256']))
-                self.assertEqual({p.split('/')[0] for p in z.namelist()}, {'content', 'modules', 'sider.dll'})
-                self.assertEqual(manifest['version'], '0.2.3')
+                self.assertEqual({p.split('/')[0] for p in z.namelist()}, {'content', 'modules', 'sider.dll', 'sider.ini'})
+                self.assertEqual(manifest['version'], '0.2.3.1')
                 self.assertEqual(len(manifest['components']['modules']), 32)
-                self.assertEqual(len(z.namelist()), 66)
-                self.assertIn('modules/FlAccessOpeningTrace.lua', z.namelist())
+                self.assertEqual(len(z.namelist()), 67)
+                self.assertIn('modules/FlAccess/FlAccessOpeningTrace.lua', z.namelist())
+                self.assertNotIn('modules/FlAccessOpeningTrace.lua', z.namelist())
                 self.assertNotIn('ad_replays', z.read('modules/FlAccess/FlAccess.ini').decode())
                 for entry in manifest['components']['modules']:
                     name = 'modules/' + entry
@@ -34,7 +35,11 @@ class ReleasePackageTests(unittest.TestCase):
                 self.assertFalse(any(name.endswith(('.log', '.exe', '.md', '.json', '.h', '.snippet'))
                                      or 'license' in name.lower() for name in z.namelist()))
                 self.assertFalse(any('FlAccessReader/' in p or 'FlAccessGameplay/' in p for p in z.namelist()))
-                self.assertNotIn('sider.ini', z.namelist())
+                expected_ini = ''.join(
+                    'lua.module = "' + entry.replace('/', '\\') + '"\n'
+                    for entry in manifest['components']['modules']
+                )
+                self.assertEqual(z.read('sider.ini').decode('utf-8'), expected_ini)
                 sounds = {Path(name).name for name in z.namelist() if name.endswith('.wav')}
                 self.assertEqual(sounds, {'ball.wav', 'alertSidelines.wav', 'alertGoal line.wav',
                     'alertYourGoalkeeper.wav', 'alertOpponentGoalkeeper.wav', 'gotBall.wav',

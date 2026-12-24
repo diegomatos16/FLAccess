@@ -30,7 +30,7 @@ class NativeContracts(unittest.TestCase):
 
     def test_audio_description_signatures_match_the_executable(self):
         source = (Path(__file__).resolve().parents[1] /
-                  "modules/FlAccessOpeningTrace.lua").read_bytes()
+                  "modules/FlAccess/FlAccessOpeningTrace.lua").read_bytes()
         checks = re.findall(rb'\{(0x[0-9a-f]+), "((?:\\x[0-9a-f]{2})+)"\}', source)
         self.assertTrue(checks, "audio description has no executable guards")
         for address, literal in checks:

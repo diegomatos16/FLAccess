@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3.1 — 2026-12-24
+
+- `FlAccessOpeningTrace.lua` movido de `modules/` para `modules/FlAccess/FlAccessOpeningTrace.lua`.
+- `sider.ini` incluído na raiz do pacote `FlAccess.zip`, ao lado de `sider.dll`, contendo apenas as 32 linhas `lua.module` do FLAccess na ordem correta e sem duplicatas.
+- Documentação e testes de empacotamento atualizados.
+
 ## 0.2.3 — 2026-11-15
 
 - Suporte inicial à audiodescrição da entrada dos times, cenas de abertura e escalações por setor. Escalações terminam mesmo após a mudança de quadro.

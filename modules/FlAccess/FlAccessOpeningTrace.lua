@@ -1,4 +1,4 @@
--- FLAccess 0.2.3 audio description. Load after reader and gameplay.
+-- FLAccess 0.2.3.1 audio description. Load after reader and gameplay.
 -- Replay research stays in this file, disabled until future development.
 -- This flag deliberately has no menu or INI setting.
 local m = {replays_enabled = false}
